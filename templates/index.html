@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Website Detection</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Phishing Website Detection</h1>
+
+    <p class="subtitle">
+        AI-powered website classification using Machine Learning
+    </p>
+
+    <div class="upload-box">
+        <h2>Upload Website Data</h2>
+
+        <p>Upload a CSV file containing the 37 required numerical features.</p>
+
+        <input type="file" id="csvFile" accept=".csv">
+
+        <button onclick="predictWebsites()">Analyze Websites</button>
+    </div>
+
+    <div id="message"></div>
+
+    <div id="results"></div>
+
+</div>
+
+<script>
+
+async function predictWebsites() {
+
+    const file = document.getElementById("csvFile").files[0];
+
+    const message = document.getElementById("message");
+    const results = document.getElementById("results");
+
+    if (!file) {
+        message.innerHTML = "Please select a CSV file.";
+        return;
+    }
+
+    message.innerHTML = "Analyzing data...";
+    results.innerHTML = "";
+
+    Papa.parse(file, {
+        header: true,
+        dynamicTyping: true,
+        skipEmptyLines: true,
+
+        complete: async function(parsed) {
+
+            try {
+
+                const response = await fetch("/predict", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        records: parsed.data
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || "Prediction failed");
+                }
+
+                message.innerHTML =
+                    "Analysis completed successfully!";
+
+                let html = `
+                    <h2>Prediction Results</h2>
+                    <table>
+                        <tr>
+                            <th>Record</th>
+                            <th>Prediction</th>
+                            <th>Phishing Probability</th>
+                            <th>Explanation</th>
+                        </tr>
+                `;
+
+                data.results.forEach((item, index) => {
+
+                    html += `
+                        <tr>
+                            <td>${index + 1}</td>
+                            <td>${item.prediction}</td>
+                            <td>${(item.phishing_probability * 100).toFixed(2)}%</td>
+                            <td>
+                                <button onclick="explainRecord(${index})">
+                                    Explain
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+
+                });
+
+                html += "</table>";
+
+                results.innerHTML = html;
+
+                window.uploadedRecords = parsed.data;
+
+            } catch(error) {
+
+                message.innerHTML = "Error: " + error.message;
+
+            }
+
+        },
+
+        error: function(error) {
+            message.innerHTML = "CSV error: " + error.message;
+        }
+
+    });
+
+}
+
+
+async function explainRecord(index) {
+
+    const record = window.uploadedRecords[index];
+
+    const response = await fetch("/explain", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(record)
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        alert(data.error || "Explanation failed");
+        return;
+    }
+
+    let html = "<h3>Top 10 Influential Features</h3>";
+
+    html += `
+        <table>
+            <tr>
+                <th>Feature</th>
+                <th>SHAP Contribution</th>
+            </tr>
+    `;
+
+    data.explanation.forEach(item => {
+
+        html += `
+            <tr>
+                <td>${item.feature}</td>
+                <td>${Number(item.shap_value).toFixed(5)}</td>
+            </tr>
+        `;
+
+    });
+
+    html += "</table>";
+
+    document.getElementById("results").innerHTML += html;
+
+}
+
+</script>
+
+</body>
+</html>

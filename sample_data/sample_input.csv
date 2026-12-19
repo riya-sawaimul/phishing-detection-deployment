@@ -1,0 +1,6 @@
+nb_hyperlinks,web_traffic,page_rank,ratio_extHyperlinks,safe_anchor,ratio_intHyperlinks,longest_word_path,domain_age,ratio_digits_url,links_in_tags,char_repeat,shortest_word_host,length_url,length_hostname,nb_dots,special_char_ratio,phish_hints,avg_word_path,ratio_extRedirection,shortest_words_raw,ratio_digits_host,length_words_raw,nb_slash,domain_registration_length,nb_eq,shortest_word_path,avg_word_host,ratio_intMedia,nb_subdomains,avg_words_raw,ratio_extErrors,ratio_extMedia,longest_word_host,nb_hyphens,nb_extCSS,nb_qm,nb_underscore
+17,0,4,0.470588235,0.0,0.529411765,6,-1,0.0,80.0,4,3,37,19,3,0.1891891891891892,0,4.5,0.875,3,0.0,4,3,45,0,3,7.0,100.0,3,5.75,0.5,0.0,11,0,0,0,0
+30,0,2,0.033333333,100.0,0.966666667,32,5767,0.220779221,100.0,4,19,77,23,1,0.0909090909090909,0,14.66666667,0.0,2,0.0,4,5,77,0,2,19.0,80.0,1,15.75,0.0,20.0,19,0,0,0,0
+4,5828815,0,0.0,100.0,1.0,17,4004,0.150793651,100.0,2,3,126,50,4,0.1507936507936507,0,8.142857142999999,0.0,2,0.0,12,5,14,3,2,8.4,0.0,3,8.25,0.0,0.0,13,1,0,1,2
+149,107721,3,0.026845638,62.5,0.973154362,0,-1,0.0,100.0,0,5,18,11,2,0.2777777777777778,0,0.0,0.25,5,0.0,1,2,62,0,0,5.0,96.42857143,2,5.0,0.25,3.571428571,5,0,0,0,0
+102,8725,6,0.529411765,0.0,0.470588235,11,8175,0.0,76.47058824,3,3,55,15,2,0.1818181818181818,0,7.0,0.537037037,3,0.0,6,5,224,0,4,5.0,0.0,2,6.333333333,0.018518519,100.0,7,2,0,0,0
